@@ -237,7 +237,7 @@ Mods/
 | `Unconditional` | none | 适用于所有单位 |
 | `RarityTier` | `requiredRarityTier`: `Common`/`Uncommon`/`Rare`/`Legendary` | 仅适用于该稀有度的单位 |
 | `UnitName` | `unitNames`: array of `UnitName` | 仅适用于列表中列出的单位 |
-| `UnitTag` | `tag`: string | 适用于匹配指定标签的单位——目前可用的标签有 `"Goblin"` 和  `"MeleeInfantry"`（该标签同时涵盖 `Hybrid` 与 `Melee` 单位） |
+| `UnitTag` | `tag`: string | 适用于匹配指定标签的单位——目前可用的标签有 `"Goblin"`、`"MeleeInfantry"`（该标签同时涵盖 `Hybrid` 与 `Melee` 单位）、`"GruntkinMelee"`（绿潮所有 `Melee` 或 `Hybrid` 单位，`"Goblin"` 标签的单位除外）和 `"DeepstoneMeleeInfantry"`（深石堡中 `"MeleeInfantry"` 涵盖的所有单位） |
 | `UnitType` | `unitTypes`: array of `UnitType` | 适用于所列类型的单位 |
 | `UnitSize` | `unitSizes`: array of `UnitSize` | 适用于所列规模的单位 |
 | `EnemyRace` | `requiredEnemyRace`: a `Race` | 仅在与该派系作战时生效 |
