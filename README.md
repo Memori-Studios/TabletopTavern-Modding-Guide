@@ -251,7 +251,7 @@ Every `condition` object has a `filterKind`, and depending on which one, one or 
 | `Unconditional` | none | applies to every unit |
 | `RarityTier` | `requiredRarityTier`: `Common`/`Uncommon`/`Rare`/`Legendary` | applies only to units of that rarity |
 | `UnitName` | `unitNames`: array of `UnitName` | applies only to the listed units |
-| `UnitTag` | `tag`: string | applies to units matching a named tag - currently `"Goblin"` or `"MeleeInfantry"` (which covers `Hybrid` units as well as `Melee` ones) |
+| `UnitTag` | `tag`: string | applies to units matching a named tag - currently `"Goblin"`, `"MeleeInfantry"` (which covers `Hybrid` units as well as `Melee` ones), `"GruntkinMelee"` (every Gruntkin `Melee` or `Hybrid` unit except the `"Goblin"` ones) or `"DeepstoneMeleeInfantry"` (every Deepstone Hold unit that `"MeleeInfantry"` covers) |
 | `UnitType` | `unitTypes`: array of `UnitType` | applies to units of the listed type(s) |
 | `UnitSize` | `unitSizes`: array of `UnitSize` | applies to units of the listed size(s) |
 | `EnemyRace` | `requiredEnemyRace`: a `Race` | applies only when fighting that race |

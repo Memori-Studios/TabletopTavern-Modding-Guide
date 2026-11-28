@@ -12,8 +12,8 @@
         { "heroID": "3", "localizationKey": "heroBonusTitle6", "condition": { "filterKind": "UnitTag", "tag": "Goblin" }, "stat": "MeleeDefense", "magnitudeKind": "Flat", "value": "6" },
         { "heroID": "3", "localizationKey": "heroBonusTitle6", "condition": { "filterKind": "UnitTag", "tag": "Goblin" }, "stat": "MeleeAttack", "magnitudeKind": "Flat", "value": "6" },
 
-        { "heroID": "4", "localizationKey": "heroBonusTitle7", "condition": { "filterKind": "UnitName", "unitNames": ["OrcRavagers"] }, "stat": "MeleeAttack", "magnitudeKind": "Flat", "value": "10" },
-        { "heroID": "4", "localizationKey": "heroBonusTitle7", "condition": { "filterKind": "UnitName", "unitNames": ["OrcRavagers"] }, "stat": "WeaponStrength", "magnitudeKind": "Flat", "value": "4" },
+        { "heroID": "4", "localizationKey": "heroBonusTitle7", "condition": { "filterKind": "UnitTag", "tag": "GruntkinMelee" }, "stat": "MeleeAttack", "magnitudeKind": "Flat", "value": "10" },
+        { "heroID": "4", "localizationKey": "heroBonusTitle7", "condition": { "filterKind": "UnitTag", "tag": "GruntkinMelee" }, "stat": "WeaponStrength", "magnitudeKind": "Flat", "value": "4" },
 
         { "heroID": "5", "localizationKey": "heroBonusTitle9", "condition": { "filterKind": "UnitTag", "tag": "MeleeInfantry" }, "stat": "MeleeDefense", "magnitudeKind": "Flat", "value": "4" },
         { "heroID": "5", "localizationKey": "heroBonusTitle9", "condition": { "filterKind": "UnitTag", "tag": "MeleeInfantry" }, "stat": "Armor", "magnitudeKind": "Flat", "value": "6" },
@@ -55,7 +55,7 @@
         { "heroID": "4", "localizationKey": "heroBonusTitle7", "condition": { "filterKind": "UnitName", "unitNames": ["OrcRavagers"] }, "grantedAttribute": "Terrifying" },
         { "heroID": "6", "localizationKey": "heroBonusTitle12", "condition": { "filterKind": "Unconditional" }, "grantedAttribute": "Stalwart" },
         { "heroID": "9", "localizationKey": "heroBonusTitle18", "condition": { "filterKind": "Unconditional" }, "grantedAttribute": "Outrider" },
-        { "heroID": "13", "localizationKey": "heroBonusTitle26", "condition": { "filterKind": "UnitName", "unitNames": ["Cragflayers"] }, "grantedAttribute": "Rage" }
+        { "heroID": "13", "localizationKey": "heroBonusTitle26", "condition": { "filterKind": "UnitTag", "tag": "DeepstoneMeleeInfantry" }, "grantedAttribute": "Rage" }
     ],
     "factionRules": [
         { "race": "SakuraDynasty", "localizationKey": "SakuraDynastyBonusDescription", "stat": "MeleeAttack", "magnitudeKind": "Flat", "value": "4" },
