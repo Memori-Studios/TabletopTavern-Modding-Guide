@@ -2,6 +2,6 @@
     "displayName": "Example Race Mod",
     "author": "Memori Studios",
     "version": "0.1.0",
-    "description": "Test mod for mod factions and units. Adds a faction, the Bastion March (Iron Legion look), with two units: Gate Wardens (from Field Pikemen) and Crossbow Militia (from Arbalesters).",
+    "description": "Example mod for a new faction. Adds the Bastion March (Iron Legion look) with four units and two heroes, Captain Orsa Vell and Marshal Brennick.",
     "workshopFileId": ""
 }

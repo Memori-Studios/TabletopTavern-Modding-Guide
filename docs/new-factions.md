@@ -176,6 +176,13 @@ the donor's look and the Mods panel says why.
                     "value": "6"
                 },
                 {
+                    "localizationKey": "CaptainOrsaBonus1Title",
+                    "condition": { "filterKind": "UnitName", "unitNames": ["GateWardens"] },
+                    "stat": "Leadership",
+                    "magnitudeKind": "Flat",
+                    "value": "10"
+                },
+                {
                     "localizationKey": "CaptainOrsaBonus2Title",
                     "condition": { "filterKind": "Unconditional" },
                     "stat": "MeleeAttack",
@@ -284,8 +291,9 @@ leaderboards and ranked play are off while any mod is loaded.
 ## When something is wrong
 
 The game checks every entry when it starts. An entry with a mistake is skipped, and the rest of your mod still loads.
-Each problem shows on the **Mods** menu as a red warning sign next to your mod. Hover it to see each problem, with the
-file, the entry's key and what to fix.
+Each problem shows on the **Mods** menu as a red warning sign next to your mod. Hover it to see the problems, with the
+file, the entry's key and what to fix. It lists the first 8 and a count of the rest. The game's log, `Player.log` in
+the folder that holds your `Mods` folder, has every problem on a line starting `[ModOverride]`.
 
 Some mistakes skip only part of an entry. A bad `passiveFrom` costs your faction its passive, a bad
 `campaignBonusFrom` costs it its campaign bonus and a number outside 1 to 3 in `storyActs` is ignored. The faction
