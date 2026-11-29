@@ -1,0 +1,61 @@
+{
+    "heroes": [
+        {
+            "key": "CaptainOrsa",
+            "race": "BastionMarch",
+            "donor": 1,
+            "startingGold": 12,
+            "signatureUnit": "GateWardens",
+            "signatureSpell": "Shieldwall",
+            "startingArmyUnits": ["GateWardens", "CrossbowMilitia", "CrossbowMilitia", "FieldPikemen"],
+            "statRules": [
+                {
+                    "localizationKey": "CaptainOrsaBonus1Title",
+                    "condition": { "filterKind": "UnitName", "unitNames": ["GateWardens"] },
+                    "stat": "MeleeDefense",
+                    "magnitudeKind": "Flat",
+                    "value": "6"
+                },
+                {
+                    "localizationKey": "CaptainOrsaBonus1Title",
+                    "condition": { "filterKind": "UnitName", "unitNames": ["GateWardens"] },
+                    "stat": "Leadership",
+                    "magnitudeKind": "Flat",
+                    "value": "10"
+                },
+                {
+                    "localizationKey": "CaptainOrsaBonus2Title",
+                    "condition": { "filterKind": "Unconditional" },
+                    "stat": "MeleeAttack",
+                    "magnitudeKind": "Flat",
+                    "value": "4"
+                }
+            ]
+        },
+        {
+            "key": "MarshalBrennick",
+            "race": "BastionMarch",
+            "donor": 2,
+            "startingGold": 16,
+            "signatureUnit": "LastWardens",
+            "signatureSpell": "Sunder",
+            "startingArmyUnits": ["CrossbowMilitia", "CrossbowMilitia", "OathSergeants"],
+            "statRules": [
+                {
+                    "localizationKey": "MarshalBrennickBonus1Title",
+                    "condition": { "filterKind": "UnitName", "unitNames": ["CrossbowMilitia"] },
+                    "stat": "Accuracy",
+                    "magnitudeKind": "Flat",
+                    "value": "10"
+                },
+                {
+                    "localizationKey": "MarshalBrennickBonus2Title",
+                    "condition": { "filterKind": "RarityTier", "requiredRarityTier": "Rare" },
+                    "stat": "Armor",
+                    "magnitudeKind": "Flat",
+                    "value": "6"
+                }
+            ]
+        }
+    ]
+}

@@ -1,6 +1,6 @@
 # Tabletop Tavern Modding Guide
 
-Tabletop Tavern supports mods that override unit stats, faction colors, hero data, hero/faction battle bonuses, gear effect magnitudes, shop/economy pricing, enemy army/garrison generation, race passive tuning, weather effects and odds, new map events, localized text and unit models. Everything except unit models is plain text files with no code required. This guide covers the file formats. See the [`ExampleMod/`](ExampleMod/) folder for a complete, working example you can copy and edit, and [`ExampleUnitMod/`](ExampleUnitMod/) for a unit model example.
+Tabletop Tavern supports mods that override unit stats, faction colors, hero data, hero/faction battle bonuses, gear effect magnitudes, shop/economy pricing, enemy army/garrison generation, race passive tuning, weather effects and odds, new map events, new factions, units and heroes, localized text and unit models. Everything except unit models is plain text files with no code required. This guide covers the file formats. See the [`ExampleMod/`](ExampleMod/) folder for a complete, working example you can copy and edit, [`ExampleUnitMod/`](ExampleUnitMod/) for a unit model example, and [`ExampleRaceMod/`](ExampleRaceMod/) for a new faction.
 
 ## Where mods go
 
@@ -24,11 +24,14 @@ Mods/
         race_bonus_overrides.json <- optional
         weather_overrides.json <- optional
         event_mods.json        <- optional, new map events (see below)
+        race_definitions.json  <- optional, new factions (see below)
+        unit_definitions.json  <- optional, new units (see below)
+        hero_definitions.json  <- optional, new heroes (see below)
         localization_overrides.json <- optional
         unit_visuals/          <- optional, new unit models (see below)
 ```
 
-A folder needs `mod.json` to be recognized as a mod at all — the eleven override files and the `unit_visuals` folder are each optional, include only the ones you need. Folder names starting with `_` (like `_Template`) are reserved and never loaded as mods.
+A folder needs `mod.json` to be recognized as a mod at all. Every other file and the `unit_visuals` folder are optional: include only the ones you need. Folder names starting with `_` (like `_Template`) are reserved and never loaded as mods.
 
 New mods are enabled automatically the first time the game finds them. Use the in-game **Mods** menu (from the main menu) to enable/disable mods and reorder them — when more than one mod changes the same thing, the one lower in the list wins. **Changes apply the next time you restart the game**, not live.
 
@@ -691,6 +694,12 @@ Adds new events to the campaign map. They join the game's own events in the draw
 
 The full format, every choice kind and reward type, the text keys and the checks the game runs are on their own page: [`docs/event-mods.md`](docs/event-mods.md). [`ExampleMod/`](ExampleMod/) adds one event, The Lost Caravan.
 
+## New factions, units and heroes
+
+A mod can add whole factions with their own units and heroes, or give a built-in faction new units. Each new unit starts as a copy of a built-in unit, each faction borrows a built-in faction's look, and each hero borrows a built-in hero's portrait and figure. You set the names, colours, numbers, passive, campaign bonus and hero bonuses.
+
+It takes up to three files, `race_definitions.json`, `unit_definitions.json` and `hero_definitions.json`, plus your text in `localization_overrides.json`. The fields, the limits (4 mod factions, 64 mod units, 2 heroes per faction), how load order and saves work, and where mod factions show are on their own page: [`docs/new-factions.md`](docs/new-factions.md). [`ExampleRaceMod/`](ExampleRaceMod/) adds the Bastion March, with four units and two heroes.
+
 ## `unit_visuals/` - unit models
 
 A mod can replace how a unit looks in battle, on the recruit cards, on the prestige screen and in the Collection. The
@@ -717,7 +726,7 @@ Mods/
 
 Rules the game checks:
 
-- **The folder name is the unit's name.** A name the game does not know is skipped with a warning.
+- **The folder name is the unit's name.** A name the game does not know is skipped with a warning. For a unit your mod adds in `unit_definitions.json`, use its key (for example `GateWardens`) and set the same key as `unitName` in `unit.json`.
 - **Artillery and the garrison gate** cannot take a new model yet.
 - **Units that shoot or cast** need all 15 animation slots. Other units need the first 13.
 - **Bow and sword.** Most ranged units hide their bow and draw a sword in melee. If the unit you replace does that,
