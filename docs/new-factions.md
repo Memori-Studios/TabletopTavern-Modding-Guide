@@ -209,8 +209,8 @@ the donor's look and the Mods panel says why.
 
 - A faction can have two heroes. A third is refused. The first hero is open from the start, and the second opens
   once the first wins a run.
-- Make the starting army cost no more than `startingGold`. The game does not check this yet, and an army that costs
-  more opens the warband screen on "Insufficient Gold". In the example, Captain Orsa's army costs 12 of her 12 gold.
+- The starting army must cost no more than `startingGold`. If it costs more, the game refuses the hero and the Mods
+  panel shows a line with the army's cost and the gold. In the example, Captain Orsa's army costs 12 of her 12 gold.
 
 ### Bonus rules
 
