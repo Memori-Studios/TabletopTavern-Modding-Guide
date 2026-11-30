@@ -276,6 +276,8 @@ every time, so keep your list in one order while you play.
 - Your heroes keep their own wins, unlocks and token looks whatever mods you add, remove or move. They are saved under
   your mod's folder name and the hero's `key`, so renaming either one starts that hero over. While your mod is off,
   no other hero shows them, and they come back when you turn it on again.
+- If another mod also adds heroes to your faction, the hero that loads first is the one a win unlocks the others from.
+  Moving the mods in the list can change which hero that is.
 - Very rarely, two heroes' keys give the same saved number. The second one is then refused, and the Mods panel says
   to rename its `key`.
 
