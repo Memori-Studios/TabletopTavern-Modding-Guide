@@ -266,15 +266,20 @@ was refused.
 
 ## Load order and saves
 
-Your factions, units and heroes take their places in Mods list order. The same list in the same order gives the same
-places every time, so keep your list in one order while you play.
+Your factions and units take their places in Mods list order. The same list in the same order gives the same places
+every time, so keep your list in one order while you play.
 
 - A saved run remembers which mod content it used. If one of those mods is off, missing or moved in the list, the
   main menu's Continue tells you which mods to turn back on, in their old order, and does not touch the save. Put the
   list back and Continue works again.
 - A replay that used mod content asks for the same mods before it plays.
-- A hero's wins are saved under a number given out in load order. If you add or move a mod with heroes above yours,
-  the numbers change, and one mod hero's wins can count for another.
+- Your heroes keep their own wins, unlocks and token looks whatever mods you add, remove or move. They are saved under
+  your mod's folder name and the hero's `key`, so renaming either one starts that hero over. While your mod is off,
+  no other hero shows them, and they come back when you turn it on again.
+- If another mod also adds heroes to your faction, the hero that loads first is the one a win unlocks the others from.
+  Moving the mods in the list can change which hero that is.
+- Very rarely, two heroes' keys give the same saved number. The second one is then refused, and the Mods panel says
+  to rename its `key`.
 
 ## Where mod factions show
 
