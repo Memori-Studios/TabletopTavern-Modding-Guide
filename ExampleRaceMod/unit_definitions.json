@@ -1,0 +1,39 @@
+{
+    "units": [
+        {
+            "key": "GateWardens",
+            "donor": "FieldPikemen",
+            "race": "BastionMarch",
+            "rarityTier": "Uncommon",
+            "meleeDefense": "44",
+            "armor": "45",
+            "leadership": "45",
+            "speed": "26",
+            "standardShields": "true"
+        },
+        {
+            "key": "CrossbowMilitia",
+            "donor": "Arbalesters",
+            "race": "BastionMarch",
+            "rarityTier": "Common",
+            "missileStrength": "10",
+            "baseRange": "45",
+            "leadership": "35",
+            "baseUnitCount": "40"
+        },
+        {
+            "key": "OathSergeants",
+            "donor": "ImperialTemplars",
+            "race": "BastionMarch",
+            "rarityTier": "Rare",
+            "leadership": "60"
+        },
+        {
+            "key": "LastWardens",
+            "donor": "Ashguard",
+            "race": "BastionMarch",
+            "rarityTier": "Legendary",
+            "armor": "70"
+        }
+    ]
+}

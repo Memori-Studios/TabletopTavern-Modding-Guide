@@ -1,0 +1,58 @@
+{
+    "overrides": [
+        {
+            "locale": "en",
+            "key": "GateWardens",
+            "text": "Gate Wardens"
+        },
+        {
+            "locale": "de",
+            "key": "GateWardens",
+            "text": "Torwächter"
+        },
+        {
+            "locale": "en",
+            "key": "CrossbowMilitia",
+            "text": "Crossbow Militia"
+        },
+        {
+            "locale": "en",
+            "key": "OathSergeants",
+            "text": "Oath Sergeants"
+        },
+        {
+            "locale": "en",
+            "key": "LastWardens",
+            "text": "Last Wardens"
+        },
+        {
+            "locale": "en",
+            "key": "BastionMarch",
+            "text": "The Bastion March"
+        },
+        {
+            "locale": "de",
+            "key": "BastionMarch",
+            "text": "Die Bastionsmark"
+        },
+        {
+            "locale": "en",
+            "key": "BastionMarchLore",
+            "text": "The border forts of the old empire never got the order to stand down. Two hundred years on, their wardens still hold the gates, still drill at dawn and still answer to no king."
+        },
+        { "locale": "en", "key": "CaptainOrsa", "text": "Captain Orsa Vell" },
+        { "locale": "de", "key": "CaptainOrsa", "text": "Hauptfrau Orsa Vell" },
+        { "locale": "en", "key": "CaptainOrsaDesc", "text": "Orsa has held the north gate for thirty winters and has never once opened it without orders." },
+        { "locale": "en", "key": "CaptainOrsaLore", "text": "Orsa Vell took the north gate at nineteen, when the last captain fell from the wall in a storm. Nobody relieved her, so she stayed. Her wardens say she sleeps in her armour, and nobody has ever proved them wrong." },
+        { "locale": "en", "key": "CaptainOrsaBonus1Title", "text": "Hold the Gate" },
+        { "locale": "en", "key": "CaptainOrsaBonus1", "text": "Gate Wardens gain +6 [MeleeDefense] and +10 [Leadership]" },
+        { "locale": "en", "key": "CaptainOrsaBonus2Title", "text": "Drilled at Dawn" },
+        { "locale": "en", "key": "CaptainOrsaBonus2", "text": "All units gain +4 [MeleeAttack]" },
+        { "locale": "en", "key": "MarshalBrennick", "text": "Marshal Brennick" },
+        { "locale": "en", "key": "MarshalBrennickLore", "text": "Brennick keeps the March's only ledger of every warden who held a post and died on it. He reads one name aloud each morning before the bolts are loaded." },
+        { "locale": "en", "key": "MarshalBrennickBonus1Title", "text": "Bolt Drill" },
+        { "locale": "en", "key": "MarshalBrennickBonus1", "text": "Crossbow Militia gain +10 [Accuracy]" },
+        { "locale": "en", "key": "MarshalBrennickBonus2Title", "text": "Old Plate" },
+        { "locale": "en", "key": "MarshalBrennickBonus2", "text": "[Rare] Units gain +6 [Armor]" }
+    ]
+}
