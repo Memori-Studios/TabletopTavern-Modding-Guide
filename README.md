@@ -698,7 +698,7 @@ The full format, every choice kind and reward type, the text keys and the checks
 
 A mod can add whole factions with their own units and heroes, or give a built-in faction new units. Each new unit starts as a copy of a built-in unit, each faction borrows a built-in faction's look, and each hero borrows a built-in hero's portrait and figure. You set the names, colours, numbers, passive, campaign bonus and hero bonuses.
 
-It takes up to three files, `race_definitions.json`, `unit_definitions.json` and `hero_definitions.json`, plus your text in `localization_overrides.json`. The fields, the limits (4 mod factions, 64 mod units, 2 heroes per faction), how load order and saves work, and where mod factions show are on their own page: [`docs/new-factions.md`](docs/new-factions.md). [`ExampleRaceMod/`](ExampleRaceMod/) adds the Bastion March, with four units and two heroes.
+It takes up to three files, `race_definitions.json`, `unit_definitions.json` and `hero_definitions.json`, plus your text in `localization_overrides.json`. The fields, the limits (4 mod factions, 256 mod units, 2 heroes per faction), how load order and saves work, and where mod factions show are on their own page: [`docs/new-factions.md`](docs/new-factions.md). [`ExampleRaceMod/`](ExampleRaceMod/) adds the Bastion March, with four units and two heroes.
 
 ## `unit_visuals/` - unit models
 
