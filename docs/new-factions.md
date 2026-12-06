@@ -258,7 +258,7 @@ or `<hero key>Bonus2` line too. Use [keyword tags](../README.md#keyword-tags) su
 ## Limits
 
 - 4 mod factions in all, across every mod. A fifth is refused.
-- 64 mod units in all, across every mod. A 65th is refused.
+- 256 mod units in all, across every mod. A 257th is refused.
 - 2 heroes per faction.
 
 Mods take these places in load order, top of the Mods list first. When the places run out, the Mods panel names what

@@ -653,7 +653,7 @@ Mods/
 
 模组可以添加完整的新派系，带有自己的单位和英雄，也可以为游戏自带的派系添加新单位。每个新单位都以一个游戏自带的单位为副本开始，每个派系借用一个自带派系的外观，每个英雄借用一位自带英雄的头像和模型。名称、颜色、数值、被动、战役加成和英雄加成都由你来设定。
 
-最多需要三个文件：`race_definitions.json`、`unit_definitions.json` 和 `hero_definitions.json`，文本写在 `localization_overrides.json` 中。所有字段、数量上限（共 4 个模组派系、64 个模组单位、每个派系 2 位英雄）、加载顺序与存档的规则，以及模组派系会出现在哪里，见单独的页面（英文）：[`docs/new-factions.md`](docs/new-factions.md)。[`ExampleRaceMod/`](ExampleRaceMod/) 添加了堡垒边境（The Bastion March），带有四个单位和两位英雄。
+最多需要三个文件：`race_definitions.json`、`unit_definitions.json` 和 `hero_definitions.json`，文本写在 `localization_overrides.json` 中。所有字段、数量上限（共 4 个模组派系、256 个模组单位、每个派系 2 位英雄）、加载顺序与存档的规则，以及模组派系会出现在哪里，见单独的页面（英文）：[`docs/new-factions.md`](docs/new-factions.md)。[`ExampleRaceMod/`](ExampleRaceMod/) 添加了堡垒边境（The Bastion March），带有四个单位和两位英雄。
 
 ## `unit_visuals/` - 单位模型
 
