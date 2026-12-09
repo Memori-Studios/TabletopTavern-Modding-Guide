@@ -131,8 +131,8 @@ def check_anim(b):
     if len(b) < 32 or b[:4] != b"TJBA":
         raise Problem("anim.bin does not start with TJBA")
     ver, bones, frames = struct.unpack_from("<III", b, 4)
-    if ver != 1:
-        raise Problem(f"anim.bin version {ver} is not 1")
+    if ver not in (1, 2):
+        raise Problem(f"anim.bin version {ver} is not 1 or 2")
     if not 1 <= bones <= MAX_BONES or not 2 <= frames <= MAX_FRAMES:
         raise Problem(f"anim.bin has {bones} bones and {frames} frames, outside the limits")
     if len(b) != 32 + frames * bones * 24:
