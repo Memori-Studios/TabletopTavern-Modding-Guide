@@ -98,15 +98,22 @@ shader applies it straight to bind-pose vertices.
 ```text
 offset  size  field
 0       4     magic "TJBA"
-4       4     u32 version = 1
+4       4     u32 version = 1 or 2
 8       4     u32 boneCount
 12      4     u32 frameCount
 16      4     u32 reserved = 0 (padding to 16-byte alignment of the data)
 20      12    reserved, zero
 32      ...   frameCount * boneCount * 24 bytes
-              frame f, bone b at 32 + (f * boneCount + b) * 24:
+              version 1, frame f, bone b at 32 + (f * boneCount + b) * 24:
               half m00 m01 m02 m03  m10 m11 m12 m13  m20 m21 m22 m23
 ```
+
+Version 2 (TJBake writes it since 2026-12-08) holds the same halves in another order, so a download's compression
+packs it smaller. Take version 1's data as `frameCount` rows of `columns = boneCount * 12` u16 halves. For each
+column `c`, each frame's half is stored as its difference from the frame before (u16, wrapping; frame 0 as is). All
+the low bytes come first, column by column, frame by frame (`32 + c * frameCount + f`), then all the high bytes in the
+same order (`32 + frameCount * columns + c * frameCount + f`). The file size is the same as version 1. The game reads
+both versions and gives back the same rows, so a mod may ship either.
 
 The runtime uploads it as an RGBAHalf texture of width `boneCount * 3`, height `frameCount`, no mips, not readable,
 point sampled; frame interpolation is done by the shader between two rows. Limits: `boneCount * 3 <= 16384`,
