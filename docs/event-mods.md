@@ -54,8 +54,8 @@ An event needs two files in your mod folder:
 | `key` | string | Your name for the event, such as `LostCaravan`. Every text key starts with it (see [Text](#text) below). It may not contain `.` or `/`, end in a digit, or match one of the game's own event keys, and two events in one mod may not share it. (`Ambush1Desc` would be the text of both an event `Ambush1` and choice 1 of an event `Ambush`.) |
 | `minAct` | int | The first act the event can appear in, 1 to 3. Leave it out for act 1. |
 | `maxAct` | int | The last act it can appear in. Leave it out or write 0 for no limit. |
-| `races` | list of strings | Hero factions that can meet it: `IronLegion`, `Gruntkin`, `RavenHost`, `TaelindorForest`, `SanguineCourt`, `SakuraDynasty`, `DeepstoneHold`, `DrakosaurBrood`. Empty means every faction. |
-| `heroes` | list of ints | Hero ids (1-16) that can meet it. Empty means every hero. |
+| `races` | list of strings | Hero factions that can meet it: `IronLegion`, `Gruntkin`, `RavenHost`, `TaelindorForest`, `SanguineCourt`, `SakuraDynasty`, `DeepstoneHold`, `DrakosaurBrood`, `OlympianLeague`, `GreatMortality`, `ClockworkBarons`. Empty means every faction. |
+| `heroes` | list of ints | Hero ids (1-22) that can meet it. Empty means every hero. |
 | `weight` | number | How likely the event is to be drawn next to the others. The game's own events all have 1, so 2 makes yours twice as likely. Leave it out for 1. |
 | `choices` | list | 1 to 10 choices, shown in this order. |
 

@@ -199,7 +199,7 @@ the donor's look and the Mods panel says why.
 |---|---|---|
 | `key` | string | your name for the hero |
 | `race` | string | a mod faction's key. A built-in faction is refused. |
-| `donor` | number | a built-in hero's `heroID` (1 to 16, see [`hero_overrides.json`](../README.md#hero_overridesjson--hero-roster-data)). Your hero uses that hero's portrait, figure and map statue. Write it as a number, without quotes. |
+| `donor` | number | a built-in hero's `heroID` (1 to 22, see [`hero_overrides.json`](../README.md#hero_overridesjson--hero-roster-data)). Your hero uses that hero's portrait, figure and map statue. Write it as a number, without quotes. |
 | `startingGold` | number | above 0, written as a number without quotes |
 | `signatureUnit` | string | one of your mod's unit keys on the hero's faction. It can be `Legendary`. |
 | `signatureSpell` | string | a spell every hero can take, or a built-in hero's signature spell, for example `Shieldwall` or `Sunder` |

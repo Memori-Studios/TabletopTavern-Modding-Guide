@@ -80,7 +80,7 @@ Mods/
 | `unitType` | enum | 近战`Melee`, 远程`Ranged`, 混合`Hybrid`, 炮兵`Artillery`, 建筑`Structure`。`Hybrid` 单位既能射击也能顶在近战线上：它们部署在前排，不会风筝走位，获得近战声望加成与近战装备，在自动结算战斗中使用近战数据作战，但仍然携带弓或投掷武器进行远程攻击。它们不会获得任何弹药加成，因此请给它们较小的 `ammunition` 数值。原版的混合单位为 `Berserkers`、`Cragflayers` 和 `KunoichiInfiltrators`。 |
 | `unitSize` | enum | 步兵`Infantry`, 骑兵`Cavalry`, 巨兽`Monstrous`, 单个单位`SingleUnit`, 炮兵`Artillery` |
 | `rarityTier` | enum | 普通`Common`, 罕见`Uncommon`, 稀有`Rare`, 传说`Legendary`。传说`Legendary`单位只能作为英雄的专属单位招募：专属单位包和羊肉酱汁给出的是英雄的 `signatureUnit`，其他卡包、城镇和战斗奖励都不会提供传说单位。要让你的传说单位可以招募，请在 `hero_overrides.json` 中把它设为某个英雄的 `signatureUnit`。敌军仍可能派出它：每一幕的最终战斗会抽取一支传说小队。 |
-| `race` | enum | `IronLegion`, `Gruntkin`, `RavenHost`, `TaelindorForest`, `SanguineCourt`, `SakuraDynasty`, `DeepstoneHold`, `DrakosaurBrood`, `Special` - 将该单位移至该派系的收藏/军表中。不会改变单位的模型、图标或肖像，这些都会保持其原本的样子。 |
+| `race` | enum | `IronLegion`, `Gruntkin`, `RavenHost`, `TaelindorForest`, `SanguineCourt`, `SakuraDynasty`, `DeepstoneHold`, `DrakosaurBrood`, `OlympianLeague`, `GreatMortality`, `ClockworkBarons`, `Special` - 将该单位移至该派系的收藏/军表中。不会改变单位的模型、图标或肖像，这些都会保持其原本的样子。 |
 | `meleeAttack` | int | 近战技巧。每次挥砍的命中率为 `35 + (攻击方 meleeAttack - 防御方 meleeDefense) x 2` 百分比，限制在 10-90 之间。 |
 | `meleeDefense` | int | 同一公式中的防御方数值。被侧翼攻击时，该数值按一半计算。 |
 | `weaponStrength` | int | 每次近战命中的伤害，在目标护甲减免之前。没有伤害随机，翻倍即近战伤害翻倍。 |
@@ -104,10 +104,13 @@ Mods/
 | `none`, `standardShields`, `armorPiercing`, `antiInfantry`, `antiLarge`, `terrifying`, `stalwart`, `outrider`, `swampCreature`, `forestDweller`, `chickenFlight`, `ethereal`, `bloodFrenzy`, `rage`, `emblazing`, `unstoppable`, `heavyShields`, `throwingAxes`, `armorSundering`, `monsterSlayer`, `forgefuryTempering`, `flamingAmmo`, `dragonsHoard`, `backStabbers`, `thickScales` | bool | 填写 `"true"` 或 `"false"`。`armorPiercing`、`antiInfantry` 和 `antiLarge` 随单位的攻击方式生效：在 `Melee` 与 `Hybrid` 单位上作用于近战（以及混合单位的投掷），在 `Ranged` 与 `Artillery` 单位上只作用于投射物和炮弹爆炸，近战时无效 |
 | `shotDiscipline`, `overdraw`, `steadyAim`, `demolisher`, `powderReserves`, `deepQuivers` | bool | 远程特性——`shotDiscipline`（装填速度提升 20%）和 `overdraw`（射程 +15%）需要能够射击的单位；`steadyAim`（免除自由射击模式的命中率惩罚）对 `Ranged` 与 `Hybrid` 生效，但对 `Artillery` 无效，因为炮兵没有可切换的射击模式；`demolisher`（爆炸伤害与范围 +30%）和 `powderReserves`（弹药 +50%）仅对 `Artillery` 生效；`deepQuivers`（弹药 +500）仅对 `Ranged` 生效，对 `Hybrid` 无效，因为它们的弹药只是少量投掷武器 |
 | `uninvitedGuests`, `restlessDead`, `earnTheirFreedom`, `masterlessBlade`, `slowGrowth`, `returnToTheGrove`, `prospectors`, `regeneration`, `noblePurse`, `garrisonDuty`, `feast`, `scavengers`, `graveRobbers`, `cryptKeepers`, `luckyCharm` | bool | 战役特性。仅在战役中对你自己的军队生效（无尽模式 March 除外）。写 `"false"` 可移除单位自带的特性。`earnTheirFreedom` 总会把该部队变为 Huskarls。 |
+| `mudlarking`, `companyStore` | bool | 派系更新（Faction Update）带来的战役特性，规则与上一行相同。`mudlarking`（淘泥者 Mudlarks）：只要该部队存活，宝藏节点和篝火的“拾荒”会给出 4 件装备，而不是 3 件。`companyStore`（工厂工人 Mill Hands）：只要该部队存活，商店军械库中的每件装备便宜 1 金币，最低 1 金币。 |
+
+派系更新中新派系的战斗特性（奥林匹斯同盟的祝福、大瘟疫的“蜂拥”等特性、发条男爵的“工人”“机械”和“锅炉爆炸”）没有对应字段，因此模组无法添加或移除它们。
 
 ### 单位名称参考
 
-全部 114 个单位名称，按派系分组，以招募顺序排列（普通单位在前，传奇/怪兽单位在后）。这些名称同样适用于 `hero_overrides.json` 中的 `signatureUnit` 和 `startingArmyUnits`，以及 `hero_bonus_rules.json` 中的 `UnitName` 条件。
+全部单位名称，按派系分组，以招募顺序排列（普通单位在前，传奇/怪兽单位在后）。这些名称同样适用于 `hero_overrides.json` 中的 `signatureUnit` 和 `startingArmyUnits`，以及 `hero_bonus_rules.json` 中的 `UnitName` 条件。
 
 **钢铁军团**: `PeasantBowmen`, `LevySwordsmen`, `FieldPikemen`, `LandsknechtGreatswords`, `Arbalesters`, `MilanesePolearms`, `ImperialTemplars`, `DeepwoodRangers`, `BlackEagleHalberdiers`, `BorderlandRiders`, `HearthboundKnights`, `RoyalCavaliers`, `EisenmannRegiment`, `Ashguard`, `KaiserCannon`
 
@@ -124,6 +127,18 @@ Mods/
 **深石堡**: `RiftpickLaborers`, `CrackshotCrossbows`, `Cragflayers`, `HelmwallDefenders`, `DrakefireRiflers`, `GrimfireGuns`, `ThunderhoofChargers`, `GrimazulAncients`, `GlyphstonePhalanx`, `StormForgedBattery`, `TheBulwark`, `AbyssalDelveknights`, `ForgewrathHammers`
 
 **龙蜥部族**: `KoboldBrawlers`, `ScalebowKobolds`, `DireRaptors`, `VenomtailArchers`, `Brutes`, `Redhorns`, `RaptorRiders`, `TriceraPlatform`, `BlackDragon`, `Leviathans`, `StegoplateGuard`, `BloodCarnos`, `Kaiju`, `ObsidianScales`
+
+**奥林匹斯同盟**: `Helots`, `Hoplites`, `Toxotai`, `Peltasts`, `Phalangites`, `Sphendonetai`, `Hippeis`, `SonsOfAres`, `ShieldsOfAthena`, `MinotaursOfTheLabyrinth`, `FiresOfHephaestus`, `AchillesMyrmidons`, `RidersOfTheDioscuri`, `Gorgon`, `Talos`
+
+**大瘟疫**: `SewerSpears`, `SewerSlingers`, `Mudlarks`, `PitRats`, `SewerGuard`, `SewerCrossbows`, `Bellmen`, `PlagueDoctors`, `CaffaTrebuchet`, `PaleRiders`, `RatKing`, `TallDoctors`, `PyreKnights`, `Blackfangs`, `LeechEngine`
+
+**发条男爵**: `MillHands`, `LineRifles`, `BayonetLine`, `ClockworkHounds`, `Boilermen`, `BlastingCrews`, `CompanyMarksmen`, `MountedRifles`, `CrankGun`, `MortarBattery`, `SteamWagon`, `SteamWalker`, `ClockworkColossus`, `SpiderCarriage`, `ClockworkAutomata`
+
+**法师**（每个派系一名，顺序同上；不在 `unit_stats.csv` 中）: `HexenjagerMage`, `GutrotShaman`, `Cairnwitch`, `NytherialSeer`, `SableConsort`, `OnmyojiDiviner`, `Glyphwright`, `QuakescaleElder`, `PriestessOfAthena`, `Apothecary`, `ArcEngineer`
+
+**仅限召唤**（无法招募，只能由狮盾泰隆的专属法术召唤上场）: `NemeanLion`
+
+**已退役**（不会再出现在任何地方，保留它们是为了让旧存档仍能读取）: `Hypaspists`, `SewerSappers`, `Torchbearers`, `BrassGuard`
 
 **特殊** (garrison structures, not recruitable): `ArchersOfApollo`, `Gate`
 
@@ -144,13 +159,13 @@ Mods/
 }
 ```
 
-`race` 必须是以下之一：`IronLegion`, `Gruntkin`, `RavenHost`, `TaelindorForest`, `SanguineCourt`, `SakuraDynasty`, `DeepstoneHold`, `DrakosaurBrood`。颜色通道取值范围为 0-1 的浮点数，而非 0-255。
+`race` 必须是以下之一：`IronLegion`, `Gruntkin`, `RavenHost`, `TaelindorForest`, `SanguineCourt`, `SakuraDynasty`, `DeepstoneHold`, `DrakosaurBrood`, `OlympianLeague`, `GreatMortality`, `ClockworkBarons`。颜色通道取值范围为 0-1 的浮点数，而非 0-255。
 
 通过这种方式只能覆盖颜色——种族的底层模型/预制体以及地图区域无法通过此文件更改。
 
 ## `hero_overrides.json` — 英雄阵容数据
 
-一个由条目组成的列表，每个条目以 `heroID` （1-16）为键。与单位覆盖的模式相同，采用稀疏覆盖——只需包含你想要修改的内容即可。
+一个由条目组成的列表，每个条目以 `heroID` （1-22）为键。与单位覆盖的模式相同，采用稀疏覆盖——只需包含你想要修改的内容即可。17-22 号英雄随派系更新加入：17 狮盾泰隆和 18 德尔斐的卡珊德拉（奥林匹斯同盟），19 阴沟之王莫特和 20 葬火匠科尔文（大瘟疫），21 奥古斯都·索恩和 22 海丝特·考格莱特（发条男爵）。
 
 ```json
 {
@@ -225,7 +240,7 @@ Mods/
 
 ### `attributeRules` 条目字段
 
-与 `statRules` 相同，区别在于没有 `stat`/`magnitudeKind`/`value`字段，取而代之的是一个单独的`grantedAttribute` (enum)——英雄会将此属性赋予符合条件的单位（若该单位尚未拥有此属性）。有效值：`StandardShields`, `ArmorPiercing`, `AntiInfantry`, `AntiLarge`, `Terrifying`, `Stalwart`, `Outrider`, `SwampCreature`, `ForestDweller`, `ChickenFlight`, `Ethereal`, `BloodFrenzy`, `Rage`, `Emblazing`, `Unstoppable`, `HeavyShields`, `ThrowingAxes`, `ArmorSundering`, `MonsterSlayer`, `ForgefuryTempering`, `FlamingAmmo`, `DragonsHoard`, `BackStabbers`, `ThickScales`, `BloodDrinker`，以及战役特性 `UninvitedGuests`, `RestlessDead`, `EarnTheirFreedom`, `MasterlessBlade`, `SlowGrowth`, `ReturnToTheGrove`, `Prospectors`, `Regeneration`, `NoblePurse`, `GarrisonDuty`, `Feast`, `Scavengers`, `GraveRobbers`, `CryptKeepers`, `LuckyCharm`。
+与 `statRules` 相同，区别在于没有 `stat`/`magnitudeKind`/`value`字段，取而代之的是一个单独的`grantedAttribute` (enum)——英雄会将此属性赋予符合条件的单位（若该单位尚未拥有此属性）。有效值：`StandardShields`, `ArmorPiercing`, `AntiInfantry`, `AntiLarge`, `Terrifying`, `Stalwart`, `Outrider`, `SwampCreature`, `ForestDweller`, `ChickenFlight`, `Ethereal`, `BloodFrenzy`, `Rage`, `Emblazing`, `Unstoppable`, `HeavyShields`, `ThrowingAxes`, `ArmorSundering`, `MonsterSlayer`, `ForgefuryTempering`, `FlamingAmmo`, `DragonsHoard`, `BackStabbers`, `ThickScales`, `BloodDrinker`，以及战役特性 `UninvitedGuests`, `RestlessDead`, `EarnTheirFreedom`, `MasterlessBlade`, `SlowGrowth`, `ReturnToTheGrove`, `Prospectors`, `Regeneration`, `NoblePurse`, `GarrisonDuty`, `Feast`, `Scavengers`, `GraveRobbers`, `CryptKeepers`, `LuckyCharm`, `Mudlarking`, `CompanyStore`。
 
 ### `factionRules` 条目字段
 
@@ -240,7 +255,7 @@ Mods/
 | `Unconditional` | none | 适用于所有单位 |
 | `RarityTier` | `requiredRarityTier`: `Common`/`Uncommon`/`Rare`/`Legendary` | 仅适用于该稀有度的单位 |
 | `UnitName` | `unitNames`: array of `UnitName` | 仅适用于列表中列出的单位 |
-| `UnitTag` | `tag`: string | 适用于匹配指定标签的单位——目前可用的标签有 `"Goblin"`、`"MeleeInfantry"`（该标签同时涵盖 `Hybrid` 与 `Melee` 单位）、`"GruntkinMelee"`（绿潮所有 `Melee` 或 `Hybrid` 单位，`"Goblin"` 标签的单位除外）和 `"DeepstoneMeleeInfantry"`（深石堡中 `"MeleeInfantry"` 涵盖的所有单位） |
+| `UnitTag` | `tag`: string | 适用于匹配指定标签的单位——目前可用的标签有 `"Goblin"`、`"MeleeInfantry"`（该标签同时涵盖 `Hybrid` 与 `Melee` 单位）、`"GruntkinMelee"`（绿潮所有 `Melee` 或 `Hybrid` 单位，`"Goblin"` 标签的单位除外）、`"DeepstoneMeleeInfantry"`（深石堡中 `"MeleeInfantry"` 涵盖的所有单位）、`"Blessed"`（带有奥林匹斯同盟祝福的所有单位）、`"RatFolk"`（大瘟疫的鼠人单位）、`"OrderHuman"`（大瘟疫的教团单位：`Bellmen`、`PlagueDoctors`、`CaffaTrebuchet`、`PaleRiders`、`TallDoctors`、`PyreKnights`、`Apothecary`）、`"Worker"` 或 `"Machine"`（带有该特性的发条男爵单位） |
 | `UnitType` | `unitTypes`: array of `UnitType` | 适用于所列类型的单位 |
 | `UnitSize` | `unitSizes`: array of `UnitSize` | 适用于所列规模的单位 |
 | `EnemyRace` | `requiredEnemyRace`: a `Race` | 仅在与该派系作战时生效 |
@@ -487,6 +502,8 @@ Mods/
 
 每个可玩种族都有一项独特的战场被动（哥布林族的“碾压狂潮”、血色宫廷的无惧等等）。此文件可以让你重新平衡这些被动的**数值**——加成有多大、可叠加多少层、积累有多快、持续多久。它**不能**改变被动的触发方式，也不能创造新的被动；触发逻辑是固定的，你只能调整它的数值。
 
+奥林匹斯同盟、大瘟疫和发条男爵的被动在此文件中还没有对应的区块，因此暂时无法在这里调整它们的数值。
+
 每个种族是一个独立的区块，区块内的每个字段都是可选的——只设置你想改动的数值，其余保持默认值。整个种族区块可以省略，以保持该种族不变。
 
 ```json
@@ -631,7 +648,7 @@ Mods/
 
 ### `regionWeathers` - 各区域概率
 
-每个战役区域都属于一个种族，因此区域以该种族的名称作为键（种族名称与本指南其他部分相同：`IronLegion`、`Gruntkin`、`RavenHost`、`TaelindorForest`、`SanguineCourt`、`SakuraDynasty`、`DeepstoneHold`、`DrakosaurBrood`）。
+每个战役区域都属于一个种族，因此区域以该种族的名称作为键（种族名称与本指南其他部分相同：`IronLegion`、`Gruntkin`、`RavenHost`、`TaelindorForest`、`SanguineCourt`、`SakuraDynasty`、`DeepstoneHold`、`DrakosaurBrood`、`OlympianLeague`、`GreatMortality`、`ClockworkBarons`）。
 
 一个条目会**替换该区域的整个天气表**，所以请列出你希望在该区域可能出现的所有天气。未列出的天气将不会再在该区域出现。概率值是相对权重而非百分比：`40` 和 `60` 表示 40% 和 60%，但 `2` 和 `3` 的含义完全相同。
 

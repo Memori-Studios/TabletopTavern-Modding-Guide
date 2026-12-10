@@ -80,7 +80,7 @@ Available fields:
 | `unitType` | enum | `Melee`, `Ranged`, `Hybrid`, `Artillery`, `Structure`. `Hybrid` units both shoot and hold the melee line: they deploy in the front row, don't kite, gain melee prestige stats and melee gear, and fight with their melee stats in auto-resolved battles - but they still carry a bow or throwing weapon and fire at range. They receive no ammunition bonuses of any kind, so give them a small `ammunition` pool. The stock hybrids are `Berserkers`, `Cragflayers` and `KunoichiInfiltrators`. |
 | `unitSize` | enum | `Infantry`, `Cavalry`, `Monstrous`, `SingleUnit`, `Artillery` |
 | `rarityTier` | enum | `Common`, `Uncommon`, `Rare`, `Legendary`. A `Legendary` unit can only be recruited as a hero's signature unit. The Signature Unit Pack and Lamb Sauce give the hero's `signatureUnit`, and no other pack, town or battle reward offers Legendary units. To make your Legendary unit recruitable, set it as a hero's `signatureUnit` in `hero_overrides.json`. Enemy armies can still field it: each act's final battle drafts one Legendary squad. |
-| `race` | enum | `IronLegion`, `Gruntkin`, `RavenHost`, `TaelindorForest`, `SanguineCourt`, `SakuraDynasty`, `DeepstoneHold`, `DrakosaurBrood`, `Special` - moves the unit to that faction's collection/army-builder roster. Doesn't change the unit's model, icon, or portrait, which stay whatever they were originally. |
+| `race` | enum | `IronLegion`, `Gruntkin`, `RavenHost`, `TaelindorForest`, `SanguineCourt`, `SakuraDynasty`, `DeepstoneHold`, `DrakosaurBrood`, `OlympianLeague`, `GreatMortality`, `ClockworkBarons`, `Special` - moves the unit to that faction's collection/army-builder roster. Doesn't change the unit's model, icon, or portrait, which stay whatever they were originally. |
 | `meleeAttack` | int | Melee skill. Chance to land a swing is `35 + (attacker meleeAttack - defender meleeDefense) x 2` percent, clamped to 10-90. |
 | `meleeDefense` | int | The defending half of that same formula. A unit hit from the flank defends at half this value. |
 | `weaponStrength` | int | Damage of each melee hit that lands, before the target's armor. There is no damage roll, so doubling it doubles melee damage. |
@@ -104,10 +104,13 @@ Available fields:
 | `none`, `standardShields`, `armorPiercing`, `antiInfantry`, `antiLarge`, `terrifying`, `stalwart`, `outrider`, `swampCreature`, `forestDweller`, `chickenFlight`, `ethereal`, `bloodFrenzy`, `rage`, `emblazing`, `unstoppable`, `heavyShields`, `throwingAxes`, `armorSundering`, `monsterSlayer`, `forgefuryTempering`, `flamingAmmo`, `dragonsHoard`, `backStabbers`, `thickScales` | bool | write `"true"` or `"false"`. `armorPiercing`, `antiInfantry` and `antiLarge` follow the unit's attack: on `Melee` and `Hybrid` units they work in melee (and on a hybrid's throws), on `Ranged` and `Artillery` units only on projectiles and shell blasts, never in melee |
 | `shotDiscipline`, `overdraw`, `steadyAim`, `demolisher`, `powderReserves`, `deepQuivers` | bool | shooter traits - `shotDiscipline` (20% faster reload) and `overdraw` (+15% range) need a unit that shoots; `steadyAim` (no Fire-at-Will accuracy penalty) does something on `Ranged` and `Hybrid`, but not `Artillery`, which has no fire mode to switch; `demolisher` (+30% explosion damage and radius) and `powderReserves` (+50% ammunition) only do anything on `Artillery`; `deepQuivers` (+500 ammunition) only does anything on `Ranged` - it is ignored on `Hybrid`, whose ammo pool is a token handful of throwing weapons |
 | `uninvitedGuests`, `restlessDead`, `earnTheirFreedom`, `masterlessBlade`, `slowGrowth`, `returnToTheGrove`, `prospectors`, `regeneration`, `noblePurse`, `garrisonDuty`, `feast`, `scavengers`, `graveRobbers`, `cryptKeepers`, `luckyCharm` | bool | Campaign Traits. They only work in a campaign run (not the March) and only for your own army. Write `"false"` to take one away from a unit that has it. `earnTheirFreedom` always turns the squad into Huskarls. |
+| `mudlarking`, `companyStore` | bool | Faction Update Campaign Traits, with the same rules as the row above. `mudlarking` (Mudlarks): while the squad lives, a Treasure node and the Campfire's Scavenge give 4 gear instead of 3. `companyStore` (Mill Hands): while the squad lives, each item in the Shop's Armory costs 1 gold less, never under 1 gold. |
+
+The Faction Update factions' battle traits (the Olympian League's blessings, the Great Mortality's traits such as Swarm, the Clockwork Barons' Worker, Machine and Boiler Blast) have no field, so a mod can't add or remove them.
 
 ### Unit name reference
 
-All 114 unit names, grouped by faction in recruit order (common units first, legendary/monster units last). Also used for `signatureUnit` and `startingArmyUnits` in `hero_overrides.json`, and the `UnitName` condition in `hero_bonus_rules.json`.
+All unit names, grouped by faction in recruit order (common units first, legendary/monster units last). Also used for `signatureUnit` and `startingArmyUnits` in `hero_overrides.json`, and the `UnitName` condition in `hero_bonus_rules.json`.
 
 **Iron Legion**: `PeasantBowmen`, `LevySwordsmen`, `FieldPikemen`, `LandsknechtGreatswords`, `Arbalesters`, `MilanesePolearms`, `ImperialTemplars`, `DeepwoodRangers`, `BlackEagleHalberdiers`, `BorderlandRiders`, `HearthboundKnights`, `RoyalCavaliers`, `EisenmannRegiment`, `Ashguard`, `KaiserCannon`
 
@@ -124,6 +127,18 @@ All 114 unit names, grouped by faction in recruit order (common units first, leg
 **Deepstone Hold**: `RiftpickLaborers`, `CrackshotCrossbows`, `Cragflayers`, `HelmwallDefenders`, `DrakefireRiflers`, `GrimfireGuns`, `ThunderhoofChargers`, `GrimazulAncients`, `GlyphstonePhalanx`, `StormForgedBattery`, `TheBulwark`, `AbyssalDelveknights`, `ForgewrathHammers`
 
 **Drakosaur Brood**: `KoboldBrawlers`, `ScalebowKobolds`, `DireRaptors`, `VenomtailArchers`, `Brutes`, `Redhorns`, `RaptorRiders`, `TriceraPlatform`, `BlackDragon`, `Leviathans`, `StegoplateGuard`, `BloodCarnos`, `Kaiju`, `ObsidianScales`
+
+**Olympian League**: `Helots`, `Hoplites`, `Toxotai`, `Peltasts`, `Phalangites`, `Sphendonetai`, `Hippeis`, `SonsOfAres`, `ShieldsOfAthena`, `MinotaursOfTheLabyrinth`, `FiresOfHephaestus`, `AchillesMyrmidons`, `RidersOfTheDioscuri`, `Gorgon`, `Talos`
+
+**Great Mortality**: `SewerSpears`, `SewerSlingers`, `Mudlarks`, `PitRats`, `SewerGuard`, `SewerCrossbows`, `Bellmen`, `PlagueDoctors`, `CaffaTrebuchet`, `PaleRiders`, `RatKing`, `TallDoctors`, `PyreKnights`, `Blackfangs`, `LeechEngine`
+
+**Clockwork Barons**: `MillHands`, `LineRifles`, `BayonetLine`, `ClockworkHounds`, `Boilermen`, `BlastingCrews`, `CompanyMarksmen`, `MountedRifles`, `CrankGun`, `MortarBattery`, `SteamWagon`, `SteamWalker`, `ClockworkColossus`, `SpiderCarriage`, `ClockworkAutomata`
+
+**Mages** (one per faction, in the order above; not in `unit_stats.csv`): `HexenjagerMage`, `GutrotShaman`, `Cairnwitch`, `NytherialSeer`, `SableConsort`, `OnmyojiDiviner`, `Glyphwright`, `QuakescaleElder`, `PriestessOfAthena`, `Apothecary`, `ArcEngineer`
+
+**Summon-only** (never recruited, only brought to the field by Theron Lionshield's signature spell): `NemeanLion`
+
+**Retired** (no longer offered anywhere, kept so old saves still load): `Hypaspists`, `SewerSappers`, `Torchbearers`, `BrassGuard`
 
 **Special** (garrison structures, not recruitable): `ArchersOfApollo`, `Gate`
 
@@ -144,13 +159,13 @@ A list of entries, each keyed by `race`. Unlike unit overrides, **all three colo
 }
 ```
 
-`race` must be one of: `IronLegion`, `Gruntkin`, `RavenHost`, `TaelindorForest`, `SanguineCourt`, `SakuraDynasty`, `DeepstoneHold`, `DrakosaurBrood`. Color channels are 0-1 floats, not 0-255.
+`race` must be one of: `IronLegion`, `Gruntkin`, `RavenHost`, `TaelindorForest`, `SanguineCourt`, `SakuraDynasty`, `DeepstoneHold`, `DrakosaurBrood`, `OlympianLeague`, `GreatMortality`, `ClockworkBarons`. Color channels are 0-1 floats, not 0-255.
 
 Only colors can be overridden this way — a race's base model/prefab and map region can't be changed through this file.
 
 ## `hero_overrides.json` — hero roster data
 
-A list of entries, each keyed by `heroID` (1-16). Same sparse pattern as unit overrides - include only what you want to change.
+A list of entries, each keyed by `heroID` (1-22). Same sparse pattern as unit overrides - include only what you want to change. Heroes 17-22 came with the Faction Update: 17 Theron Lionshield and 18 Kassandra of Delphi (Olympian League), 19 Mott the Gutter King and 20 Corvin Pyrewright (Great Mortality), 21 Augustus Thorne and 22 Hester Cogwright (Clockwork Barons).
 
 ```json
 {
@@ -237,7 +252,7 @@ This is the most powerful and most complex file. It replaces the numeric bonuses
 
 ### `attributeRules` entry fields
 
-Same as `statRules` except instead of `stat`/`magnitudeKind`/`value`, there's a single `grantedAttribute` (enum) — the hero grants this attribute to matching units if they don't already have it. Valid values: `StandardShields`, `ArmorPiercing`, `AntiInfantry`, `AntiLarge`, `Terrifying`, `Stalwart`, `Outrider`, `SwampCreature`, `ForestDweller`, `ChickenFlight`, `Ethereal`, `BloodFrenzy`, `Rage`, `Emblazing`, `Unstoppable`, `HeavyShields`, `ThrowingAxes`, `ArmorSundering`, `MonsterSlayer`, `ForgefuryTempering`, `FlamingAmmo`, `DragonsHoard`, `BackStabbers`, `ThickScales`, `BloodDrinker`, and the Campaign Traits `UninvitedGuests`, `RestlessDead`, `EarnTheirFreedom`, `MasterlessBlade`, `SlowGrowth`, `ReturnToTheGrove`, `Prospectors`, `Regeneration`, `NoblePurse`, `GarrisonDuty`, `Feast`, `Scavengers`, `GraveRobbers`, `CryptKeepers`, `LuckyCharm`.
+Same as `statRules` except instead of `stat`/`magnitudeKind`/`value`, there's a single `grantedAttribute` (enum) — the hero grants this attribute to matching units if they don't already have it. Valid values: `StandardShields`, `ArmorPiercing`, `AntiInfantry`, `AntiLarge`, `Terrifying`, `Stalwart`, `Outrider`, `SwampCreature`, `ForestDweller`, `ChickenFlight`, `Ethereal`, `BloodFrenzy`, `Rage`, `Emblazing`, `Unstoppable`, `HeavyShields`, `ThrowingAxes`, `ArmorSundering`, `MonsterSlayer`, `ForgefuryTempering`, `FlamingAmmo`, `DragonsHoard`, `BackStabbers`, `ThickScales`, `BloodDrinker`, and the Campaign Traits `UninvitedGuests`, `RestlessDead`, `EarnTheirFreedom`, `MasterlessBlade`, `SlowGrowth`, `ReturnToTheGrove`, `Prospectors`, `Regeneration`, `NoblePurse`, `GarrisonDuty`, `Feast`, `Scavengers`, `GraveRobbers`, `CryptKeepers`, `LuckyCharm`, `Mudlarking`, `CompanyStore`.
 
 ### `factionRules` entry fields
 
@@ -254,7 +269,7 @@ Every `condition` object has a `filterKind`, and depending on which one, one or 
 | `Unconditional` | none | applies to every unit |
 | `RarityTier` | `requiredRarityTier`: `Common`/`Uncommon`/`Rare`/`Legendary` | applies only to units of that rarity |
 | `UnitName` | `unitNames`: array of `UnitName` | applies only to the listed units |
-| `UnitTag` | `tag`: string | applies to units matching a named tag - currently `"Goblin"`, `"MeleeInfantry"` (which covers `Hybrid` units as well as `Melee` ones), `"GruntkinMelee"` (every Gruntkin `Melee` or `Hybrid` unit except the `"Goblin"` ones) or `"DeepstoneMeleeInfantry"` (every Deepstone Hold unit that `"MeleeInfantry"` covers) |
+| `UnitTag` | `tag`: string | applies to units matching a named tag - currently `"Goblin"`, `"MeleeInfantry"` (which covers `Hybrid` units as well as `Melee` ones), `"GruntkinMelee"` (every Gruntkin `Melee` or `Hybrid` unit except the `"Goblin"` ones) `"DeepstoneMeleeInfantry"` (every Deepstone Hold unit that `"MeleeInfantry"` covers), `"Blessed"` (every unit with an Olympian League blessing), `"RatFolk"` (the Great Mortality's rat-folk units), `"OrderHuman"` (the Great Mortality's Order units: `Bellmen`, `PlagueDoctors`, `CaffaTrebuchet`, `PaleRiders`, `TallDoctors`, `PyreKnights`, `Apothecary`), `"Worker"` or `"Machine"` (the Clockwork Barons units with that trait) |
 | `UnitType` | `unitTypes`: array of `UnitType` | applies to units of the listed type(s) |
 | `UnitSize` | `unitSizes`: array of `UnitSize` | applies to units of the listed size(s) |
 | `EnemyRace` | `requiredEnemyRace`: a `Race` | applies only when fighting that race |
@@ -532,6 +547,8 @@ Overrides match purely by `key`, independent of which in-game text table asked f
 
 Every playable race has a unique battlefield passive (Gruntkin's Crashing Horde, Sanguine Court's fearlessness, etc.). This file lets you rebalance the **numbers** of those passives — how big each bonus is, how many times it stacks, how fast it ramps, how long it lasts. It does **not** let you change *how* a passive triggers or invent a new one; the trigger logic stays fixed, you're only tuning its values.
 
+The Olympian League, Great Mortality and Clockwork Barons passives have no block in this file yet, so their numbers can't be tuned here.
+
 Each race is its own block, and every field inside a block is optional — set only the values you want to change, the rest keep their defaults. Omit a race block entirely to leave that race untouched.
 
 ```json
@@ -676,7 +693,7 @@ Modifiers are the **fraction kept**, not the reduction: `0.5` halves a stat, `0.
 
 ### `regionWeathers` - per-region odds
 
-Each campaign region belongs to one race, so a region is keyed by that race's name (the same `race` names used elsewhere in this guide: `IronLegion`, `Gruntkin`, `RavenHost`, `TaelindorForest`, `SanguineCourt`, `SakuraDynasty`, `DeepstoneHold`, `DrakosaurBrood`).
+Each campaign region belongs to one race, so a region is keyed by that race's name (the same `race` names used elsewhere in this guide: `IronLegion`, `Gruntkin`, `RavenHost`, `TaelindorForest`, `SanguineCourt`, `SakuraDynasty`, `DeepstoneHold`, `DrakosaurBrood`, `OlympianLeague`, `GreatMortality`, `ClockworkBarons`).
 
 An entry **replaces that region's whole weather table**, so list every weather you want to be possible there. Weathers you leave out can no longer occur in that region. Likelihoods are relative weights, not percentages: `40` and `60` mean 40% and 60%, but `2` and `3` would mean the same thing.
 
